@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ARISE — Workout Tracker</title>
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+ 
+</head>
+<body>
+
+<div class="screen active" id="title-screen">
+  <div class="t-inner">
+    <span class="t-tag">◆ HUNTER TRAINING SYSTEM · INITIALISING ◆</span>
+    <div class="t-logo">ARISE</div>
+    <div class="t-line"></div>
+    <div class="t-h">Defeat Physical Inactivity.<br>Level Up In Real Life.</div>
+    <p class="t-p">A gamified workout tracker that turns every session into XP, every habit into a rank, and every rep into visible progress.</p>
+    <div class="t-cta">
+      <button class="btn primary lg" onclick="show('onboard-screen')" style="font-size:11px;letter-spacing:.18em;padding:15px 36px">BEGIN YOUR JOURNEY →</button>
+    </div>
+    <div class="t-feats">
+      <div class="t-feat">⚡ INSTANT XP</div>
+      <div class="t-feat">◆ 15 RANKS</div>
+      <div class="t-feat">🎯 QUESTS</div>
+      <div class="t-feat">🏆 ACHIEVEMENTS</div>
+      <div class="t-feat">📊 PROGRESS</div>
+    </div>
+  </div>
+  <div class="t-foot">BASED ON SOLOLEVELING · GOLLWITZER (1999) · OYSERMAN (2009)</div>
+</div>
+ 
+<div class="screen" id="onboard-screen">
+  <div class="ob-wrap">
+    <div class="ob-nav">
+      <button class="ob-back" onclick="show('title-screen')">← BACK</button>
+      <div class="ob-brand">ARISE</div>
+    </div>
+    <div class="ob-card">
+      <div class="ob-chdr">
+        <div class="ob-ctitle">CREATE YOUR HUNTER PROFILE</div>
+        <div class="ob-csub">ALL DATA STORED LOCALLY · NEVER SHARED</div>
+      </div>
+      <div class="ob-body">
+ 
+        <div class="ob-field" id="f-name">
+          <label>HUNTER NAME ★</label>
+          <input id="ob-name" type="text" placeholder="Your name" maxlength="40"/>
+          <div class="ob-err" id="e-name"></div>
+        </div>
+ 
+        <div class="ob-r2">
+          <div class="ob-field" id="f-dob">
+            <label>DATE OF BIRTH ★ (YYYYMMDD)</label>
+            <input id="ob-dob" type="text" placeholder="19950320" maxlength="8"/>
+            <div class="ob-hint">Format: YEAR MONTH DAY</div>
+            <div class="ob-err" id="e-dob"></div>
+          </div>
+          <div class="ob-field">
+            <label>GENDER</label>
+            <select id="ob-gender">
+              <option value="">Prefer not to say</option>
+              <option>Male</option><option>Female</option>
+              <option>Non-binary</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+ 
+        <div class="ob-r2">
+          <div class="ob-field" id="f-height">
+            <label>HEIGHT ★ (cm)</label>
+            <input id="ob-height" type="number" placeholder="175" min="100" max="250"/>
+            <div class="ob-err" id="e-height"></div>
+          </div>
+          <div class="ob-field" id="f-weight">
+            <label>WEIGHT ★ (kg)</label>
+            <input id="ob-weight" type="number" placeholder="70" min="30" max="300"/>
+            <div class="ob-err" id="e-weight"></div>
+          </div>
+        </div>
+ 
+        <div class="ob-r2">
+          <div class="ob-field">
+            <label>FITNESS LEVEL</label>
+            <select id="ob-fitness">
+              <option value="Beginner">Beginner</option>
+              <option value="Casual">Casual</option>
+              <option value="Regular" selected>Regular</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Athlete">Athlete</option>
+            </select>
+          </div>
+          <div class="ob-field">
+            <label>DAILY LIFESTYLE</label>
+            <select id="ob-life">
+              <option value="Mostly sedentary">Mostly sedentary</option>
+              <option value="Lightly active">Lightly active</option>
+              <option value="Moderately active">Moderately active</option>
+              <option value="Very active">Very active</option>
+            </select>
+          </div>
+        </div>
+ 
+        <div class="ob-field">
+          <label>TRAINING GOALS (SELECT ALL THAT APPLY)</label>
+          <div class="ob-chips" id="ob-goals">
+            <div class="ob-chip" data-v="Weight Loss">Weight Loss</div>
+            <div class="ob-chip" data-v="Muscle Gain">Muscle Gain</div>
+            <div class="ob-chip" data-v="Endurance">Endurance</div>
+            <div class="ob-chip" data-v="Flexibility">Flexibility</div>
+            <div class="ob-chip" data-v="Mental Health">Mental Health</div>
+            <div class="ob-chip" data-v="General Health">General Health</div>
+            <div class="ob-chip" data-v="Sport Performance">Sport Performance</div>
+            <div class="ob-chip" data-v="Build Consistency">Build Consistency</div>
+          </div>
+        </div>
+ 
+        <div class="ob-field">
+          <label>TARGET TRAINING DAYS PER WEEK</label>
+          <div class="ob-days" id="ob-days">
+            <div class="ob-day" data-v="1">1</div>
+            <div class="ob-day" data-v="2">2</div>
+            <div class="ob-day on" data-v="3">3</div>
+            <div class="ob-day" data-v="4">4</div>
+            <div class="ob-day" data-v="5">5</div>
+            <div class="ob-day" data-v="6">6</div>
+            <div class="ob-day" data-v="7">7</div>
+          </div>
+        </div>
+ 
+        <div class="ob-field">
+          <label>PREFERRED WORKOUT TYPES</label>
+          <div class="ob-chips" id="ob-prefs">
+            <div class="ob-chip" data-v="Cardio"> Cardio</div>
+            <div class="ob-chip" data-v="Strength"> Strength</div>
+            <div class="ob-chip" data-v="Flexibility"> Flexibility</div>
+            <div class="ob-chip" data-v="Outdoor"> Outdoor</div>
+            <div class="ob-chip" data-v="HIIT"> HIIT</div>
+            <div class="ob-chip" data-v="Sports"> Sports</div>
+          </div>
+        </div>
+ 
+        <div class="ob-field">
+          <label>NOTES — INJURIES, CONTEXT, GOALS (OPTIONAL)</label>
+          <textarea id="ob-notes" placeholder="e.g. recovering from knee injury, training for a 5k..."></textarea>
+        </div>
+ 
+      </div>
+      <div class="ob-foot">
+        <div class="ob-note">★ REQUIRED FIELDS</div>
+        <button class="btn primary lg" onclick="submitProfile()">START TRAINING →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="app-screen">
+ 
+  <div id="admin-ov" onclick="adminBg(event)">
+    <div id="admin-box">
+      <div id="admin-login">
+        <div style="font-size:32px">⬡</div>
+        <div class="adm-lt">ADMIN ACCESS</div>
+        <div class="adm-ls">ENTER ADMINISTRATOR PASSWORD</div>
+        <div class="adm-pw-wrap">
+          <input id="adm-pw" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPw()"/>
+          <button class="btn primary" onclick="checkPw()">ENTER →</button>
+        </div>
+        <div class="adm-err" id="adm-err"></div>
+        <button class="btn ghost sm" onclick="closeAdmin()">CANCEL</button>
+      </div>
+      <div id="admin-data">
+        <div class="adm-hdr">
+          <div>
+            <div class="adm-ht">⬡ ADMIN PANEL</div>
+            <div class="adm-hs">ARISE — ALL COLLECTED DATA</div>
+          </div>
+          <div class="adm-acts">
+            <div class="adm-badge">RESTRICTED</div>
+            <button class="btn ghost sm" onclick="exportCSV()">↓ CSV</button>
+            <button class="btn danger sm" onclick="clearAll()">✕ CLEAR ALL</button>
+            <button class="btn ghost sm" onclick="closeAdmin()">CLOSE ✕</button>
+          </div>
+        </div>
+
+        <div class="adm-prof">
+          <div class="adm-prof-title">// HUNTER PROFILE — REGISTRATION DATA</div>
+          <div class="adm-prof-grid" id="adm-prof-grid"></div>
+        </div>
+ 
+
+        <div class="adm-charts">
+          <div class="adm-charts-title">// PROGRESS ANALYTICS</div>
+          <div class="chart-grid">
+
+            <div class="chart-card">
+              <div class="chart-card-title">CUMULATIVE XP OVER TIME</div>
+              <canvas id="chart-xp" height="130"></canvas>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-title">SESSIONS PER WEEK</div>
+              <canvas id="chart-sessions" height="130"></canvas>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-title">WORKOUT TYPE BREAKDOWN</div>
+              <canvas id="chart-types" height="130"></canvas>
+              <div class="chart-legend" id="chart-types-legend"></div>
+            </div>
+          </div>
+          <div class="chart-grid" style="margin-top:14px">
+            <div class="chart-card">
+              <div class="chart-card-title">XP PER SESSION</div>
+              <canvas id="chart-xp-per" height="130"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card-title">DURATION DISTRIBUTION</div>
+              <canvas id="chart-duration" height="130"></canvas>
+              <div class="chart-legend" id="chart-dur-legend"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card-title">INTENSITY BREAKDOWN</div>
+              <canvas id="chart-intensity" height="130"></canvas>
+              <div class="chart-legend" id="chart-int-legend"></div>
+            </div>
+          </div>
+        </div>
+        <div class="adm-stats" id="adm-stats"></div>
+        <div class="adm-tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>DATE &amp; TIME</th><th>TYPE</th><th>ACTIVITY</th>
+              <th>DURATION</th><th>INTENSITY</th><th>FEEL</th><th>XP</th><th>NOTES</th>
+            </tr></thead>
+            <tbody id="adm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div id="lu-ov">
+    <div class="lu-card">
+      <div class="lu-sys">SYSTEM NOTIFICATION</div>
+      <div class="lu-n" id="lu-n">2</div>
+      <div class="lu-rank" id="lu-rank">Novice Challenger</div>
+      <div class="lu-cls" id="lu-cls">E-RANK</div>
+      <button class="btn gold lg" onclick="closeLU()" style="margin-top:8px">CONTINUE →</button>
+    </div>
+  </div>
+ 
+  <div id="toast"></div>
+ 
+  <nav>
+    <div class="nav-brand">ARISE ▸</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="goTo('dashboard',this)">DASHBOARD</button>
+      <button class="nav-tab" onclick="goTo('log',this)">LOG SESSION</button>
+      <button class="nav-tab" onclick="goTo('quests',this)">QUESTS</button>
+      <button class="nav-tab" onclick="goTo('profile',this)">HUNTER</button>
+      <button class="nav-tab" onclick="openAdmin(this)" style="border-left:1px solid var(--bd);margin-left:4px;color:var(--tx3)">⬡ ADMIN</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-xp-wrap">
+        <div class="nav-xp-top"><span>XP</span><span id="nav-xp-lbl">0/200</span></div>
+        <div class="nav-xp-bar"><div class="nav-xp-fill" id="nav-xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="nav-lv" id="nav-lv">LV 1</div>
+      <div class="nav-user" id="nav-user">HUNTER</div>
+    </div>
+  </nav>
+ 
+  <div class="app-wrap">
+ 
+    <div class="page active" id="page-dashboard">
+      <div class="hero-strip">
+        <div class="hero-orb"><div class="hero-lv" id="d-lv">1</div><div class="hero-lbl">LEVEL</div></div>
+        <div class="hero-info">
+          <div class="hero-rank" id="d-rank">Initiate</div>
+          <div class="hero-cls" id="d-cls">E-RANK · SYSTEM ACTIVE</div>
+          <div class="xp-row"><span>EXPERIENCE POINTS</span><span id="d-xp-lbl">0/200</span></div>
+          <div class="xp-bar"><div class="xp-fill" id="d-xp-fill" style="width:0%"></div></div>
+        </div>
+        <button class="btn primary lg" onclick="goTo('log',document.querySelectorAll('.nav-tab')[1])">+ LOG SESSION</button>
+      </div>
+      <div class="g4">
+        <div class="sc blue"><span class="sc-n" id="d-sess">0</span><span class="sc-l">SESSIONS</span></div>
+        <div class="sc gold"><span class="sc-n" id="d-txp">0</span><span class="sc-l">TOTAL XP</span></div>
+        <div class="sc green"><span class="sc-n" id="d-str">0</span><span class="sc-l">STREAK</span></div>
+        <div class="sc"><span class="sc-n" id="d-ach">0</span><span class="sc-l">ACHIEVEMENTS</span></div>
+      </div>
+      <div class="g2">
+        <div class="panel">
+          <div class="ph"><span class="ph-t">MOTIVATION TODAY</span><span class="ph-s" id="mot-lbl">—</span></div>
+          <div class="pb">
+            <div class="mot-pips" id="mot-pips"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:7px">
+              <span style="font-family:var(--mn);font-size:7px;color:var(--tx3)">DEPLETED</span>
+              <span style="font-family:var(--mn);font-size:7px;color:var(--tx3)">UNSTOPPABLE</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="ph-t">THIS WEEK</span></div>
+          <div class="pb">
+            <div class="streak-row" id="streak-row"></div>
+            <div id="streak-tip" style="margin-top:9px;font-family:var(--mn);font-size:8px;color:var(--tx3);letter-spacing:.07em"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="ph-t">RECENT SESSIONS</span><span class="ph-s" id="sess-count">0 TOTAL</span></div>
+        <div id="sess-list"><div class="empty">NO SESSIONS YET — LOG YOUR FIRST WORKOUT</div></div>
+      </div>
+    </div>
+ 
+
+    <div class="page" id="page-log">
+      <div class="g2" style="align-items:start">
+        <div class="panel">
+          <div class="ph"><span class="ph-t">LOG A SESSION</span></div>
+          <div class="pb">
+            <div class="f-row"><label class="f-lbl">WORKOUT TYPE</label>
+              <select id="l-type" onchange="upXP()">
+                <option value="cardio"> Cardio</option>
+                <option value="strength"> Strength Training</option>
+                <option value="flex"> Flexibility</option>
+                <option value="outdoor"> Outdoor Activity</option>
+              </select>
+            </div>
+            <div class="f-row"><label class="f-lbl">ACTIVITY NAME (OPTIONAL)</label>
+              <input id="l-name" type="text" placeholder="e.g. Morning run, Pull-ups, Yoga..."/>
+            </div>
+            <div class="f-row"><label class="f-lbl">DURATION (MINUTES)</label>
+              <div class="dur-grid">
+                <div class="dur-opt" onclick="pickDur(15,this)">15</div>
+                <div class="dur-opt on" onclick="pickDur(30,this)">30</div>
+                <div class="dur-opt" onclick="pickDur(45,this)">45</div>
+                <div class="dur-opt" onclick="pickDur(60,this)">60</div>
+                <div class="dur-opt" onclick="pickDur(90,this)">90</div>
+              </div>
+            </div>
+            <div class="f-row"><label class="f-lbl">INTENSITY</label>
+              <div class="int-row" id="int-row">
+                <div class="int-opt sel-low" onclick="pickInt('low',this)"><span class="int-ico">🟢</span><span class="int-lbl">LOW</span></div>
+                <div class="int-opt" onclick="pickInt('medium',this)"><span class="int-ico">🟡</span><span class="int-lbl">MEDIUM</span></div>
+                <div class="int-opt" onclick="pickInt('high',this)"><span class="int-ico">🔴</span><span class="int-lbl">HIGH</span></div>
+              </div>
+            </div>
+            <div class="f-row"><label class="f-lbl">HOW DID IT FEEL?</label>
+              <select id="l-feel">
+                <option value="great">⚡ Powered through — felt incredible</option>
+                <option value="good" selected>✅ Solid session — got it done</option>
+                <option value="hard">😤 Tough but I finished it</option>
+                <option value="forced">🔥 Had to push — still showed up</option>
+              </select>
+            </div>
+            <div class="f-row" style="margin-bottom:0"><label class="f-lbl">NOTES (OPTIONAL)</label>
+              <textarea id="l-notes" placeholder="How did it go?..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="ph"><span class="ph-t">XP REWARD</span></div>
+            <div class="pb">
+              <div class="xp-preview"><div class="xp-preview-n" id="xp-prev">100</div><div class="xp-preview-l">EXPERIENCE POINTS</div></div>
+              <button class="btn primary full lg" onclick="logSession()" style="margin-top:14px">◆ COMPLETE SESSION</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ph"><span class="ph-t">XP FORMULA</span></div>
+            <div class="pb" style="font-size:12px;color:var(--tx);line-height:1.8">
+              <p>Duration: 15m=×0.6 · 30m=×1.0 · 45m=×1.4 · 60m=×1.8 · 90m=×2.2</p>
+              <p style="margin-top:6px">Intensity: Low=×0.7 · Medium=×1.0 · High=×1.35</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+
+    <div class="page" id="page-quests">
+      <div class="ph" style="background:var(--panel);border:1px solid var(--bd);border-radius:var(--r);padding:14px 20px">
+        <div><div class="ph-t">QUEST BOARD</div><div class="ph-s" style="margin-top:2px">Accept a quest — log a session to complete it</div></div>
+        <div class="qfilters" id="qfilters">
+          <button class="btn primary sm" onclick="filtQ('all',this)">ALL</button>
+          <button class="btn ghost sm" onclick="filtQ('cardio',this)">CARDIO</button>
+          <button class="btn ghost sm" onclick="filtQ('strength',this)">STRENGTH</button>
+          <button class="btn ghost sm" onclick="filtQ('flex',this)">FLEX</button>
+          <button class="btn ghost sm" onclick="filtQ('outdoor',this)">OUTDOOR</button>
+        </div>
+      </div>
+      <div class="g2" id="quest-grid"></div>
+    </div>
+ 
+
+    <div class="page" id="page-profile">
+      <div class="g2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="panel">
+            <div class="ph"><span class="ph-t">HUNTER INFO</span><button class="btn ghost sm" onclick="resetAll()">RESET</button></div>
+            <div class="pb" id="hunter-info"></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><span class="ph-t">RANK PROGRESSION</span></div>
+            <div class="pb" id="rank-list"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="ph-t">ACHIEVEMENTS</span><span class="ph-s" id="ach-count">0/12</span></div>
+          <div class="pb"><div class="ach-grid" id="ach-grid"></div></div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+ 
